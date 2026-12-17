@@ -1,4 +1,4 @@
-# SpineWizard
+# SpineWizard 🧙‍♂️
 
 A magic-themed bookstore management system built with ASP.NET Core, Entity Framework Core, SQL Server, and React.
 
