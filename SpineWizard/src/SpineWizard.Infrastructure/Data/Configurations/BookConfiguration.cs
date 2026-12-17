@@ -1,13 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SpineWizard.Core.Entities;
 
-namespace SpineWizard.Infrastructure.Configurations;
+namespace SpineWizard.Infrastructure.Data.Configurations;
 
 public class BookConfiguration : IEntityTypeConfiguration<Book>
 {
     public void Configure(EntityTypeBuilder<Book> builder)
     {
+        builder.ToTable("Books");
+
         builder.HasKey(b => b.Id);
 
         builder.Property(b => b.Title)
@@ -18,29 +21,23 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
             .IsRequired()
             .HasMaxLength(150);
 
+        builder.Property(b => b.ISBN)
+            .IsRequired()
+            .HasMaxLength(13);
+
+        builder.HasIndex(b => b.ISBN)
+            .IsUnique();
+
+        builder.Property(b => b.Description)
+            .HasMaxLength(2000);
+
         builder.Property(b => b.Price)
-            .HasColumnType("decimal(18,2)")
-            .IsRequired();
+            .HasPrecision(10, 2);
 
         builder.Property(b => b.StockQuantity)
             .IsRequired();
 
-        builder.ToTable("Books", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_Books_StockQuantity_NonNegative",
-                "[StockQuantity] >= 0");
-        });
-
-        builder.ToTable("Books", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_Books_StockQuantity_NonNegative",
-                "[StockQuantity] >= 0");
-
-            table.HasCheckConstraint(
-                "CK_Books_Price_NonNegative",
-                "[Price] >= 0");
-        });
+        builder.Property(b => b.PublishedDate)
+            .IsRequired();
     }
 }
