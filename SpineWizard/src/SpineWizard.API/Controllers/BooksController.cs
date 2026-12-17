@@ -46,6 +46,16 @@ public class BooksController : ControllerBase
     {
         var createdBook = await _bookService.CreateBookAsync(bookDto);
 
+
+        if (createdBook is null)
+        {
+            return Conflict(new
+            {
+                message = "A book with this ISBN already exists."
+            });
+        }
+
+
         return CreatedAtAction(
             nameof(GetBookById),
             new { id = createdBook.Id },

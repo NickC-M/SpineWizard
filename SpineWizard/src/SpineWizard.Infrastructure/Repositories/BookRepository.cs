@@ -53,4 +53,11 @@ public class BookRepository : IBookRepository
         return await _context.Books
             .AnyAsync(b => b.Id == id);
     }
+
+    //for duplicate book entries
+    public async Task<bool> ISBNExistsAsync(string isbn)
+    {
+        return await _context.Books
+            .AnyAsync(b => b.ISBN == isbn);
+    }
 }

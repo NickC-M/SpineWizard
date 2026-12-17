@@ -9,7 +9,7 @@ public interface IBookService
 
     Task<BookDto?> GetBookByIdAsync(int id);
 
-    Task<BookDto> CreateBookAsync(CreateBookDto bookDto);
+    Task<BookDto?> CreateBookAsync(CreateBookDto bookDto);
 
     Task<BookDto?> UpdateBookAsync(int id, UpdateBookDto bookDto);
 

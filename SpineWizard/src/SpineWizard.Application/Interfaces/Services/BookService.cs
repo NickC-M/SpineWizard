@@ -29,8 +29,18 @@ public class BookService : IBookService
         return book is null ? null : MapToDto(book);
     }
 
-    public async Task<BookDto> CreateBookAsync(CreateBookDto bookDto)
+    public async Task<BookDto?> CreateBookAsync(CreateBookDto bookDto)
     {
+
+        //check whether the ISBN already exists
+        var isbnExists = await _bookRepository
+            .ISBNExistsAsync(bookDto.ISBN);
+
+        if (isbnExists)
+        {
+            return null;
+        }
+
         var book = new Book
         {
             Title = bookDto.Title,

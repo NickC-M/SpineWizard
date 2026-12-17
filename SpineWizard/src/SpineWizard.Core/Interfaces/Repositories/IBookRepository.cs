@@ -16,4 +16,6 @@ public interface IBookRepository
     Task DeleteAsync(Book book);
 
     Task<bool> ExistsAsync(int id);
+    //for duplicate book entries
+    Task<bool> ISBNExistsAsync(string isbn);
 }
