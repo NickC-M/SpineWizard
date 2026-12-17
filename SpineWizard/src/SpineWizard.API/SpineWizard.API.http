@@ -1,0 +1,6 @@
+@SpineWizard.API_HostAddress = http://localhost:5047
+
+GET {{SpineWizard.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

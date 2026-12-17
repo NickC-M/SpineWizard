@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SpineWizard.API/SpineWizard.API.csproj" Id="6e368b13-6f5e-4603-a8aa-14378aeee838" />
+    <Project Path="src/SpineWizard.Application/SpineWizard.Application.csproj" Id="3e2d3eac-4d01-40ba-9989-f9079b56c4ca" />
+    <Project Path="src/SpineWizard.Core/SpineWizard.Core.csproj" Id="5e0ca4da-3e23-4647-869b-20c931e4b57a" />
+    <Project Path="src/SpineWizard.Infrastructure/SpineWizard.Infrastructure.csproj" Id="5ac4be4f-c9d2-4b13-a512-636d64e5d52f" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
