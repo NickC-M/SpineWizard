@@ -1,3 +1,4 @@
+using SpineWizard.Application;
 using SpineWizard.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +16,8 @@ var connectionString = builder.Configuration
         "Database connection string 'DefaultConnection' was not found.");
 
 builder.Services.AddInfrastructure(connectionString);
+
+builder.Services.AddApplication();
 
 
 var app = builder.Build();
